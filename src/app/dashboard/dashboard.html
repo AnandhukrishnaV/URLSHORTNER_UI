@@ -1,0 +1,22 @@
+<div class="wrapper">
+  <h1>🔗 URL Shortener</h1>
+
+  <div class="form-section">
+    <input
+      [(ngModel)]="longUrl"
+      type="text"
+      placeholder="Enter your long URL..."
+      (keyup.enter)="shortenUrl()"
+    />
+    <button (click)="shortenUrl()" [disabled]="!longUrl.trim()">Shorten</button>
+  </div>
+
+  <div class="result" *ngIf="shortUrl">
+    <p>Your short URL:</p>
+    <a [href]="shortUrl" target="_blank">{{ shortUrl }}</a>
+  </div>
+
+  <div class="view-history">
+    <a routerLink="/history">View Past URLs →</a>
+  </div>
+</div>
